@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Una invitación especial... 😏</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    
+    <style>
+        body { font-family: 'Poppins', sans-serif; }
+        .title-font { font-family: 'Playfair Display', serif; }
+        
+        .hidden-section { 
+            opacity: 0; 
+            transform: translateY(30px); 
+            display: none; 
+            transition: all 0.8s ease-out; 
+        }
+        .visible-section { 
+            opacity: 1; 
+            transform: translateY(0); 
+            display: block; 
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800 min-h-screen flex flex-col items-center py-12 px-4">
+
+    <div class="max-w-md w-full bg-white rounded-3xl shadow-xl p-8 border border-pink-100 relative overflow-hidden">
+        
+        <div class="absolute top-0 left-0 w-full h-3 bg-pink-400"></div>
+
+        <div id="sec1" class="text-center transition-all duration-700 mt-2">
+            <h1 class="title-font text-3xl text-pink-600 mb-6 font-bold">¡Felicidades, Ingeniero! 🎓</h1>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                Y ahora que el ingeniero ya conquistó una meta tan importante… quiero hacerle una invitación especial 😏
+            </p>
+            <button onclick="reveal('sec2', this)" class="animate-bounce bg-pink-100 text-pink-600 hover:bg-pink-200 text-2xl rounded-full h-14 w-14 flex items-center justify-center mx-auto shadow-sm transition-colors border border-pink-200">
+                ⬇️
+            </button>
+        </div>
+
+        <div id="sec2" class="hidden-section text-center mt-8 pt-8 border-t border-pink-100">
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                Este viernes quiere venir a quedarse en mi casa para celebrar como se debe: pizza 🍕, un vinito delicioso 🍷 y nosotros dos brindando por este logro mi ingeniero ❤️
+            </p>
+            <button onclick="reveal('sec3', this)" class="animate-bounce bg-pink-100 text-pink-600 hover:bg-pink-200 text-2xl rounded-full h-14 w-14 flex items-center justify-center mx-auto shadow-sm transition-colors border border-pink-200">
+                ⬇️
+            </button>
+        </div>
+
+        <div id="sec3" class="hidden-section text-center mt-8 pt-8 border-t border-pink-100">
+            <p class="text-lg text-gray-600 mb-4 leading-relaxed">
+                Yo te prometo que será una noche llena de risas, abrazos, besos… y tal vez algo más jajaja 🤭
+            </p>
+            <p class="text-sm text-pink-400 mb-4 italic">
+                (no mentira... pero si quieres no es mentira 👀)
+            </p>
+            <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                El punto es que pases una noche inolvidable a mi lado para felicitar al ingeniero como se merece.
+            </p>
+            <button onclick="reveal('sec4', this)" class="animate-bounce bg-pink-100 text-pink-600 hover:bg-pink-200 text-2xl rounded-full h-14 w-14 flex items-center justify-center mx-auto shadow-sm transition-colors border border-pink-200">
+                ⬇️
+            </button>
+        </div>
+
+        <div id="sec4" class="hidden-section text-center mt-8 pt-8 border-t border-pink-100">
+            <p class="text-xl text-gray-800 mb-6 leading-relaxed font-semibold">
+                ¿Qué dices? ¿Aceptas venir a celebrar conmigo y dejar que tu novia orgullosa te consienta un poquito? 👀
+            </p>
+            <p class="text-md text-pink-500 mb-8 italic font-medium">
+                Te amo y estoy inmensamente orgullosa de ti mi ingeniero 💙 👨🏻‍💻 amor ya somos colegas !
+            </p>
+            
+            <div id="loadingMsg" class="text-pink-400 font-bold animate-pulse hidden">
+                Generando tu respuesta automáticamente... ⏳
+            </div>
+        </div>
+
+        <div id="success" class="hidden-section text-center mt-4 pt-6">
+            <div class="text-5xl mb-4">🎉🥂🥰</div>
+            <h2 class="title-font text-3xl text-pink-600 mb-2 font-bold">¡SÍ, ACEPTO! ❤️</h2>
+            <p class="text-xs text-pink-400 mb-6 italic">(Respuesta automática porque obvio no acepto un NO 😏)</p>
+            <p class="text-gray-600 font-medium">Vamos preparando el estómago y el corazón. Te amo, mi amor y colega. 🫶🙈</p>
+        </div>
+
+    </div>
+
+    <script>
+        function reveal(nextSectionId, buttonElement) {
+            const nextEl = document.getElementById(nextSectionId);
+            
+            buttonElement.style.opacity = '0';
+            setTimeout(() => { buttonElement.style.display = 'none'; }, 300);
+
+            nextEl.style.display = 'block';
+            
+            setTimeout(() => {
+                nextEl.classList.remove('hidden-section');
+                nextEl.classList.add('visible-section');
+                nextEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+
+                // Si llegamos a la sección 4, activamos la respuesta automática
+                if(nextSectionId === 'sec4') {
+                    const loadingMsg = document.getElementById('loadingMsg');
+                    loadingMsg.style.display = 'block';
+                    
+                    // Esperar 3.5 segundos de suspenso y luego aceptar
+                    setTimeout(() => {
+                        loadingMsg.style.display = 'none';
+                        acceptInvite();
+                    }, 3500);
+                }
+            }, 50);
+        }
+
+        function acceptInvite() {
+            // Lanzar confeti
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+                return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+
+                if (timeLeft <= 0) {
+                    return clearInterval(interval);
+                }
+
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // Mostrar la respuesta final
+            const successEl = document.getElementById('success');
+            successEl.style.display = 'block';
+            setTimeout(() => {
+                successEl.classList.remove('hidden-section');
+                successEl.classList.add('visible-section');
+                successEl.scrollIntoView({ behavior: 'smooth', block: 'end' });
+            }, 50);
+        }
+    </script>
+</body>
+</html>
